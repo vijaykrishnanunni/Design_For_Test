@@ -1,5 +1,5 @@
 `timescale 1ns/1ps
-//=====================================================================
+
 // dft_top
 //
 // Top-level integration of:
@@ -32,7 +32,6 @@
 // to jtag_top exactly as defined by the existing jtag_dr.v interface
 // (SCAN_WR / SCAN_RD instructions). scan_out_wr additionally feeds
 // lbist_top.misr_data_in for response compaction during LBIST RUN.
-//=====================================================================
 
 module dft_top #(
     parameter DATA_WIDTH         = 16,
@@ -44,9 +43,9 @@ module dft_top #(
     parameter IR_WIDTH           = 4,
     parameter IDCODE_VALUE       = 32'h1234_ABCD
 )(
-    //-----------------------------------------------------------
+    
     // Functional write domain (wr_clk)
-    //-----------------------------------------------------------
+    
     input  wire                    wr_clk,
     input  wire                    wr_rst_n,
 
@@ -56,9 +55,9 @@ module dft_top #(
 
     output wire                    full,
 
-    //-----------------------------------------------------------
+    
     // Functional read domain (rd_clk)
-    //-----------------------------------------------------------
+    
     input  wire                    rd_clk,
     input  wire                    rd_rst_n,
 
@@ -67,9 +66,9 @@ module dft_top #(
 
     output wire                    empty,
 
-    //-----------------------------------------------------------
+    
     // JTAG (TCK domain)
-    //-----------------------------------------------------------
+    
     input  wire                    tck,
     input  wire                    trst_n,
     input  wire                    tms,
@@ -77,9 +76,9 @@ module dft_top #(
     output wire                    tdo
 );
 
-    //=================================================================
+    
     // 1. JTAG TAP / IR / DR
-    //=================================================================
+    
 
     // Scan-chain control (driven by jtag_dr, consumed by asy_fifo_scan)
     wire scan_en_wr, scan_in_wr, scan_out_wr;
@@ -126,9 +125,9 @@ module dft_top #(
         .misr_signature (misr_signature_tck)
     );
 
-    //=================================================================
+    
     // 2. CDC: TCK -> wr_clk  (LBIST control)
-    //=================================================================
+    
 
     wire                           lbist_start_wr;
     wire [PATTERN_COUNT_WIDTH-1:0] pattern_count_wr;
@@ -168,9 +167,9 @@ module dft_top #(
         .dout      (lbist_seed_wr)
     );
 
-    //=================================================================
+    
     // 3. LBIST (wr_clk domain)
-    //=================================================================
+    
 
     wire lbist_active_wr;
     wire lbist_done_wr;
@@ -209,9 +208,9 @@ module dft_top #(
         .misr_data_in   (scan_out_wr)
     );
 
-    //=================================================================
+    
     // 4. CDC: wr_clk -> TCK  (LBIST status)
-    //=================================================================
+    
 
     cdc_2ff_sync #(
         .WIDTH (4 + MISR_WIDTH)
@@ -222,9 +221,9 @@ module dft_top #(
         .dout      ({bist_fail_tck, bist_pass_tck, lbist_done_tck, lbist_active_tck, misr_signature_tck})
     );
 
-    //=================================================================
+    
     // 5. Functional / LBIST mux onto FIFO write port (wr_clk domain)
-    //=================================================================
+    
 
     wire                  fifo_wr_en;
     wire [DATA_WIDTH-1:0] fifo_wr_data;
@@ -244,9 +243,9 @@ module dft_top #(
         .fifo_wr_data  (fifo_wr_data)
     );
 
-    //=================================================================
+    
     // 6. Scan-inserted asynchronous FIFO (the DUT)
-    //=================================================================
+    
 
     asy_fifo_scan #(
         .DATA_WIDTH (DATA_WIDTH),
