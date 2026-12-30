@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_widths -Wall -o build/widths.vvp -f rtl.f tb/tb_widths.sv
+$ vvp build/widths.vvp
+PASS dft_top width overrides, custom IDCODE, 26-bit control, 12-bit status, signature 06
+tb/tb_widths.sv:28: $finish called at 2334000 (1ps)

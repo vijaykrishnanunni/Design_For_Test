@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_scan_ff -o build/scan_ff_rtl.vvp -Wall -f rtl.f tb/tb_units.sv
+$ vvp build/scan_ff_rtl.vvp
+PASS scan_ff reset and all 8 input combinations
+tb/tb_units.sv:20: $finish called at 28000 (1ps)

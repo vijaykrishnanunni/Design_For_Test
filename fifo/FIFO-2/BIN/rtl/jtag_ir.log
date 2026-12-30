@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_jtag_ir -o build/jtag_ir_rtl.vvp -Wall -f rtl.f tb/tb_jtag.sv
+$ vvp build/jtag_ir_rtl.vvp
+PASS jtag_ir all instructions, capture, falling-edge update and TAP reset
+tb/tb_jtag.sv:76: $finish called at 375000 (1ps)

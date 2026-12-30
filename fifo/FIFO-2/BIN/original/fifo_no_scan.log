@@ -1,0 +1,12 @@
+%Warning-UNOPTFLAT: original/fifo/fifo_scan_inser/fifo_no_scan.v:40:21: Signal unoptimizable: Circular combinational logic: 'asy_fifo.wr_bin_next'
+   40 | wire [ADDR_WIDTH:0] wr_bin_next  = wr_bin + (wr_en & ~full);
+      |                     ^~~~~~~~~~~
+                    ... For warning description see https://verilator.org/warn/UNOPTFLAT?v=5.054
+                    ... Use "/* verilator lint_off UNOPTFLAT */" and lint_on around source to disable this message.
+                    original/fifo/fifo_scan_inser/fifo_no_scan.v:40:21:      Example path: asy_fifo.wr_bin_next
+                    original/fifo/fifo_scan_inser/fifo_no_scan.v:41:21:      Example path: ASSIGNW
+                    original/fifo/fifo_scan_inser/fifo_no_scan.v:41:21:      Example path: asy_fifo.wr_gray_next
+                    original/fifo/fifo_scan_inser/fifo_no_scan.v:15:17:      Example path: ASSIGNW
+                    original/fifo/fifo_scan_inser/fifo_no_scan.v:15:17:      Example path: full
+                    original/fifo/fifo_scan_inser/fifo_no_scan.v:40:21:      Example path: ASSIGNW
+                    original/fifo/fifo_scan_inser/fifo_no_scan.v:40:21:      Example path: asy_fifo.wr_bin_next

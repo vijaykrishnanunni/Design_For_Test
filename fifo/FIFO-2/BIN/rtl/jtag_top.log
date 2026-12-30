@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_jtag_top -o build/jtag_top_rtl.vvp -Wall -f rtl.f tb/tb_jtag_top.sv
+$ vvp build/jtag_top_rtl.vvp
+PASS jtag_top serial IR/DR, falling-edge TDO, TMS reset, control/status and BYPASS
+tb/tb_jtag_top.sv:37: $finish called at 2745000 (1ps)

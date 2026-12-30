@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_golden_signature_mem -o build/golden_signature_mem_rtl.vvp -Wall -f rtl.f tb/tb_units.sv
+$ vvp build/golden_signature_mem_rtl.vvp
+PASS golden_signature_mem enabled and disabled
+tb/tb_units.sv:171: $finish called at 4000 (1ps)

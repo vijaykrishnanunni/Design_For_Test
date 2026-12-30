@@ -1,0 +1,15 @@
+Warning: found logic loop in module asy_fifo_scan:
+    cell $not$original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:67$61 ($not) source: original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:67.41-67.46
+      A[0] --> Y[0]
+    cell $and$original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:67$62 ($and) source: original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:67.33-67.46
+      B[0] --> Y[0]
+    cell $add$original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:67$63 ($add) source: original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:67.23-67.47
+      B[0] --> Y[0]
+    wire \wr_bin_next [0] source: original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:62.21-62.32
+    cell $xor$original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:56$89 ($xor) source: original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:56.20-56.36
+      B[0] --> Y[0]
+    wire \wr_gray_next [0] source: original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:63.21-63.33
+    cell $eq$original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:93$83 ($eq) source: original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:93.6-95.38
+      A[0] --> Y[0]
+    wire \full source: original/fifo/fifo_scan_inser/dft/scan/fifo_scan.v:17.17-17.21
+ERROR: Found 1 problems in 'check -assert'.

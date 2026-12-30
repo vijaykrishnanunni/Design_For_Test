@@ -1,0 +1,12 @@
+$ iverilog -g2012 -Itb -s tb_dft_top -o build/dft_top_rtl.vvp -Wall -f rtl.f tb/tb_dft_top.sv
+$ vvp build/dft_top_rtl.vvp
+JTAG result pass=1 signature=9de8 polls=1
+JTAG result pass=1 signature=9de8 polls=83
+JTAG result pass=0 signature=165b polls=12
+JTAG result pass=0 signature=0000 polls=2
+JTAG result pass=0 signature=2e10 polls=7
+JTAG result pass=1 signature=9de8 polls=9
+JTAG result pass=0 signature=0000 polls=9
+JTAG result pass=1 signature=9de8 polls=9
+PASS dft_top functional FIFO, serial scan, JTAG LBIST, CDC, restart and abort
+tb/tb_dft_top.sv:124: $finish called at 54084000 (1ps)

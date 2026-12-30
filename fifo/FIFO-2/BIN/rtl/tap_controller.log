@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_tap_controller -o build/tap_controller_rtl.vvp -Wall -f rtl.f tb/tb_jtag.sv
+$ vvp build/tap_controller_rtl.vvp
+PASS tap_controller all 32 state/input arcs and decoded outputs
+tb/tb_jtag.sv:45: $finish called at 6147000 (1ps)

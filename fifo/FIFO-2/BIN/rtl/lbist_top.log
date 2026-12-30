@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_lbist_top -o build/lbist_top_rtl.vvp -Wall -f rtl.f tb/tb_lbist.sv
+$ vvp build/lbist_top_rtl.vvp
+PASS lbist_top direct responses, single-bit mismatch, zero count and repeated runs
+tb/tb_lbist.sv:89: $finish called at 786000 (1ps)

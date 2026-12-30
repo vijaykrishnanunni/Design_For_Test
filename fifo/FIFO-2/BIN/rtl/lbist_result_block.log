@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_lbist_result_block -o build/lbist_result_block_rtl.vvp -Wall -f rtl.f tb/tb_units.sv
+$ vvp build/lbist_result_block_rtl.vvp
+PASS lbist_result_block all 65536 signatures with results on and off
+tb/tb_units.sv:210: $finish called at 131072000 (1ps)

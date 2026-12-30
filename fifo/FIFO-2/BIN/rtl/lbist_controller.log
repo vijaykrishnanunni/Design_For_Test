@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_lbist_controller -o build/lbist_controller_rtl.vvp -Wall -f rtl.f tb/tb_lbist.sv
+$ vvp build/lbist_controller_rtl.vvp
+PASS lbist_controller counts 0,1,2,32,65535 held start, latched count and abort
+tb/tb_lbist.sv:37: $finish called at 262394000 (1ps)

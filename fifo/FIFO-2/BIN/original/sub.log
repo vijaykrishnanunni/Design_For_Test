@@ -1,0 +1,5 @@
+original/fifo/fifo_scan_inser/dft/top/top.v:139: error: Unknown module type: cdc_pulse_sync
+2 error(s) during elaboration.
+*** These modules were missing:
+        cdc_pulse_sync referenced 1 times.
+***

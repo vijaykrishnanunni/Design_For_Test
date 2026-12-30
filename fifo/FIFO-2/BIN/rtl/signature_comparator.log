@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_signature_comparator -o build/signature_comparator_rtl.vvp -Wall -f rtl.f tb/tb_units.sv
+$ vvp build/signature_comparator_rtl.vvp
+PASS signature_comparator all 65536 signatures with compare on and off
+tb/tb_units.sv:190: $finish called at 131072000 (1ps)

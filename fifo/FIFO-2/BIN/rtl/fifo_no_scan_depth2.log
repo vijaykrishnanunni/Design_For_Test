@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_fifo -o build/fifo_no_scan_depth2_rtl.vvp -DDUT=fifo_no_scan -DAW=1 -DDW=8 -Wall -f rtl.f tb/tb_fifo.sv
+$ vvp build/fifo_no_scan_depth2_rtl.vvp
+PASS FIFO depth 2 width 8 transfers 764 full rejects 1042 empty rejects 1060
+tb/tb_fifo.sv:164: $finish called at 36272000 (1ps)

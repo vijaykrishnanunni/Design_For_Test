@@ -1,0 +1,4 @@
+original/fifo/fifo_scan_inser/fifo_no_scan.v:1: error: 'asy_fifo' has already been declared in this scope.
+original/fifo/fifo_scan_inser/dft/scan/asy_fifo.v:3:      : It was declared here as a module.
+original/fifo/fifo_scan_inser/fifo_no_scan.v:105: error: Module asy_fifo was already declared here: original/fifo/fifo_scan_inser/dft/scan/asy_fifo.v:3
+

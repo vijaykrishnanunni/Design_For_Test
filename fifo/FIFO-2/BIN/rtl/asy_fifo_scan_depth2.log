@@ -1,0 +1,5 @@
+$ iverilog -g2012 -Itb -s tb_fifo -o build/asy_fifo_scan_depth2_rtl.vvp -DDUT=asy_fifo_scan -DHAS_SCAN -DAW=1 -DDW=8 -Wall -f rtl.f tb/tb_fifo.sv
+$ vvp build/asy_fifo_scan_depth2_rtl.vvp
+Checked 8 write and 16 read scan cells, capture and RAM isolation
+PASS FIFO depth 2 width 8 transfers 764 full rejects 1042 empty rejects 1060
+tb/tb_fifo.sv:164: $finish called at 36867000 (1ps)

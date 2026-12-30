@@ -1,0 +1,20 @@
+Module	Lint diagnostics	RTL	Synthesis	Generic cells	Netlist simulation
+jtag_dr	clean	PASS	PASS	253	PASS
+jtag_ir	clean	PASS	PASS	18	PASS
+jtag_top	clean	PASS	PASS	365	PASS
+tap_controller	clean	PASS	PASS	93	PASS
+lbist_controller	clean	PASS	PASS	136	PASS
+golden_signature_mem	clean	PASS	PASS	0	PASS
+lbist_result_block	clean	PASS	PASS	26	PASS
+signature_comparator	clean	PASS	PASS	33	PASS
+lbist_top	clean	PASS	PASS	294	PASS
+lfsr16_prpg	clean	PASS	PASS	67	PASS
+test_mode_mux	clean	PASS	PASS	17	PASS
+misr	clean	PASS	PASS	39	PASS
+asy_fifo	clean	PASS	PASS	663	PASS
+asy_fifo_scan	clean	PASS	PASS	717	PASS
+cdc_2ff_sync	clean	PASS	PASS	2	PASS
+cdc_pulse_sync	clean	PASS	PASS	7	PASS
+scan_ff	clean	PASS	PASS	2	PASS
+dft_top	clean	PASS	PASS	1644	PASS
+fifo_no_scan	clean	PASS	PASS	645	PASS

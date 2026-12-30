@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_test_mode_mux -o build/test_mode_mux_rtl.vvp -Wall -f rtl.f tb/tb_units.sv
+$ vvp build/test_mode_mux_rtl.vvp
+PASS test_mode_mux 256 source selections
+tb/tb_units.sv:40: $finish called at 256000 (1ps)

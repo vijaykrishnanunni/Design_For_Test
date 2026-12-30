@@ -1,0 +1,968 @@
+$ yosys -Q -T -s scripts/equivalence.ys
+
+-- Executing script file `scripts/equivalence.ys' --
+
+1. Executing Verilog-2005 frontend: fifo/fifo_scan_inser/fifo_no_scan.v
+Parsing Verilog input from `fifo/fifo_scan_inser/fifo_no_scan.v' to AST representation.
+Generating RTLIL representation for module `\fifo_no_scan'.
+Successfully finished Verilog frontend.
+
+2. Executing Verilog-2005 frontend: fifo/fifo_scan_inser/dft/scan/scan_ff.v
+Parsing Verilog input from `fifo/fifo_scan_inser/dft/scan/scan_ff.v' to AST representation.
+Generating RTLIL representation for module `\scan_ff'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v
+Parsing Verilog input from `fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v' to AST representation.
+Generating RTLIL representation for module `\asy_fifo_scan'.
+Successfully finished Verilog frontend.
+
+4. Executing PROC pass (convert processes to netlists).
+
+4.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+4.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 2 switch rules as full_case in process $proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:79$68 in module asy_fifo_scan.
+Marked 1 switch rules as full_case in process $proc$fifo/fifo_scan_inser/dft/scan/scan_ff.v:19$53 in module scan_ff.
+Marked 1 switch rules as full_case in process $proc$fifo/fifo_scan_inser/fifo_no_scan.v:97$35 in module fifo_no_scan.
+Marked 1 switch rules as full_case in process $proc$fifo/fifo_scan_inser/fifo_no_scan.v:82$30 in module fifo_no_scan.
+Marked 1 switch rules as full_case in process $proc$fifo/fifo_scan_inser/fifo_no_scan.v:68$24 in module fifo_no_scan.
+Marked 2 switch rules as full_case in process $proc$fifo/fifo_scan_inser/fifo_no_scan.v:60$12 in module fifo_no_scan.
+Marked 1 switch rules as full_case in process $proc$fifo/fifo_scan_inser/fifo_no_scan.v:49$10 in module fifo_no_scan.
+Removed a total of 0 dead cases.
+
+4.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 9 redundant assignments.
+Promoted 18 assignments to connections.
+
+4.4. Executing PROC_INIT pass (extract init attributes).
+
+4.5. Executing PROC_ARST pass (detect async resets in processes).
+Found async reset \wr_rst_n in `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:79$68'.
+Found async reset \rst_n in `\scan_ff.$proc$fifo/fifo_scan_inser/dft/scan/scan_ff.v:19$53'.
+Found async reset \rd_rst_n in `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:97$35'.
+Found async reset \rd_rst_n in `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:82$30'.
+Found async reset \wr_rst_n in `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:68$24'.
+Found async reset \wr_rst_n in `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:60$12'.
+Found async reset \wr_rst_n in `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:49$10'.
+
+4.6. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~3 debug messages>
+
+4.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:0$95'.
+Creating decoders for process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:0$89'.
+Creating decoders for process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:79$68'.
+     1/6: $2$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_EN[15:0]$81
+     2/6: $2$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$80
+     3/6: $2$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_ADDR[3:0]$79
+     4/6: $1$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_EN[15:0]$74
+     5/6: $1$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$73
+     6/6: $1$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_ADDR[3:0]$72
+Creating decoders for process `\scan_ff.$proc$fifo/fifo_scan_inser/dft/scan/scan_ff.v:19$53'.
+     1/1: $0\q[0:0]
+Creating decoders for process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:0$46'.
+Creating decoders for process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:0$40'.
+Creating decoders for process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:97$35'.
+     1/2: $0\wr_gray_sync2[4:0]
+     2/2: $0\wr_gray_sync1[4:0]
+Creating decoders for process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:82$30'.
+     1/3: $0\rd_gray[4:0]
+     2/3: $0\rd_bin[4:0]
+     3/3: $0\rd_data[15:0]
+Creating decoders for process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:68$24'.
+     1/2: $0\rd_gray_sync2[4:0]
+     2/2: $0\rd_gray_sync1[4:0]
+Creating decoders for process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:60$12'.
+     1/6: $2$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_EN[15:0]$23
+     2/6: $2$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$22
+     3/6: $2$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_ADDR[3:0]$21
+     4/6: $1$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_EN[15:0]$18
+     5/6: $1$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$17
+     6/6: $1$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_ADDR[3:0]$16
+Creating decoders for process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:49$10'.
+     1/2: $0\wr_gray[4:0]
+     2/2: $0\wr_bin[4:0]
+
+4.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\asy_fifo_scan.\bin2gray$func$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:74$56.$result' from process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:0$95'.
+No latch inferred for signal `\asy_fifo_scan.\bin2gray$func$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:74$58.$result' from process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:0$95'.
+No latch inferred for signal `\asy_fifo_scan.\bin2gray$func$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:74$58.bin' from process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:0$95'.
+No latch inferred for signal `\asy_fifo_scan.\bin2gray$func$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:71$55.$result' from process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:0$89'.
+No latch inferred for signal `\asy_fifo_scan.\bin2gray$func$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:71$57.$result' from process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:0$89'.
+No latch inferred for signal `\asy_fifo_scan.\bin2gray$func$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:71$57.bin' from process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:0$89'.
+No latch inferred for signal `\fifo_no_scan.\bin2gray$func$fifo/fifo_scan_inser/fifo_no_scan.v:80$2.$result' from process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:0$46'.
+No latch inferred for signal `\fifo_no_scan.\bin2gray$func$fifo/fifo_scan_inser/fifo_no_scan.v:80$4.$result' from process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:0$46'.
+No latch inferred for signal `\fifo_no_scan.\bin2gray$func$fifo/fifo_scan_inser/fifo_no_scan.v:80$4.bin' from process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:0$46'.
+No latch inferred for signal `\fifo_no_scan.\bin2gray$func$fifo/fifo_scan_inser/fifo_no_scan.v:47$1.$result' from process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:0$40'.
+No latch inferred for signal `\fifo_no_scan.\bin2gray$func$fifo/fifo_scan_inser/fifo_no_scan.v:47$3.$result' from process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:0$40'.
+No latch inferred for signal `\fifo_no_scan.\bin2gray$func$fifo/fifo_scan_inser/fifo_no_scan.v:47$3.bin' from process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:0$40'.
+
+4.9. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\asy_fifo_scan.$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_ADDR' using process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:79$68'.
+  created $adff cell `$procdff$125' with positive edge clock and positive level reset.
+Creating register for signal `\asy_fifo_scan.$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA' using process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:79$68'.
+  created $adff cell `$procdff$130' with positive edge clock and positive level reset.
+Creating register for signal `\asy_fifo_scan.$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_EN' using process `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:79$68'.
+  created $adff cell `$procdff$135' with positive edge clock and positive level reset.
+Creating register for signal `\scan_ff.\q' using process `\scan_ff.$proc$fifo/fifo_scan_inser/dft/scan/scan_ff.v:19$53'.
+  created $adff cell `$procdff$140' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.\wr_gray_sync1' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:97$35'.
+  created $adff cell `$procdff$145' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.\wr_gray_sync2' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:97$35'.
+  created $adff cell `$procdff$150' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.\rd_data' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:82$30'.
+  created $adff cell `$procdff$155' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.\rd_bin' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:82$30'.
+  created $adff cell `$procdff$160' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.\rd_gray' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:82$30'.
+  created $adff cell `$procdff$165' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.\rd_gray_sync1' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:68$24'.
+  created $adff cell `$procdff$170' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.\rd_gray_sync2' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:68$24'.
+  created $adff cell `$procdff$175' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_ADDR' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:60$12'.
+  created $adff cell `$procdff$180' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:60$12'.
+  created $adff cell `$procdff$185' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_EN' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:60$12'.
+  created $adff cell `$procdff$190' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.\wr_bin' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:49$10'.
+  created $adff cell `$procdff$195' with positive edge clock and positive level reset.
+Creating register for signal `\fifo_no_scan.\wr_gray' using process `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:49$10'.
+  created $adff cell `$procdff$200' with positive edge clock and positive level reset.
+
+4.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+4.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Removing empty process `asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:0$95'.
+Removing empty process `asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:0$89'.
+Found and cleaned up 1 empty switch in `\asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:79$68'.
+Removing empty process `asy_fifo_scan.$proc$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:79$68'.
+Removing empty process `scan_ff.$proc$fifo/fifo_scan_inser/dft/scan/scan_ff.v:19$53'.
+Removing empty process `fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:0$46'.
+Removing empty process `fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:0$40'.
+Removing empty process `fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:97$35'.
+Found and cleaned up 1 empty switch in `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:82$30'.
+Removing empty process `fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:82$30'.
+Removing empty process `fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:68$24'.
+Found and cleaned up 1 empty switch in `\fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:60$12'.
+Removing empty process `fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:60$12'.
+Removing empty process `fifo_no_scan.$proc$fifo/fifo_scan_inser/fifo_no_scan.v:49$10'.
+Cleaned up 3 empty switches.
+
+4.12. Executing OPT_EXPR pass (perform const folding).
+Optimizing module asy_fifo_scan.
+<suppressed ~9 debug messages>
+Optimizing module scan_ff.
+<suppressed ~2 debug messages>
+Optimizing module fifo_no_scan.
+<suppressed ~27 debug messages>
+
+5. Executing FLATTEN pass (flatten design).
+<suppressed ~56 debug messages>
+
+6. Executing OPT pass (performing simple optimizations).
+
+6.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module asy_fifo_scan.
+<suppressed ~2 debug messages>
+Optimizing module scan_ff.
+Optimizing module fifo_no_scan.
+
+6.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\asy_fifo_scan'.
+<suppressed ~345 debug messages>
+Finding identical cells in module `\scan_ff'.
+Finding identical cells in module `\fifo_no_scan'.
+<suppressed ~48 debug messages>
+Removed a total of 131 cells.
+
+6.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \asy_fifo_scan..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \scan_ff..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fifo_no_scan..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~71 debug messages>
+
+6.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \asy_fifo_scan.
+    Consolidated identical input bits for $mux cell $procmux$102:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$procmux$102_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$102_Y [0]
+      New connections: $procmux$102_Y [15:1] = { $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] $procmux$102_Y [0] }
+  Optimizing cells in module \asy_fifo_scan.
+    Consolidated identical input bits for $mux cell $auto$proc_memwr.cc:58:proc_memwr$202:
+      Old ports: A=16'0000000000000000, B=$1$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_EN[15:0]$74, Y=$auto$rtlil.cc:2914:Mux$203
+      New ports: A=1'0, B=$procmux$102_Y [0], Y=$auto$rtlil.cc:2914:Mux$203 [0]
+      New connections: $auto$rtlil.cc:2914:Mux$203 [15:1] = { $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] $auto$rtlil.cc:2914:Mux$203 [0] }
+  Optimizing cells in module \asy_fifo_scan.
+  Optimizing cells in module \scan_ff.
+  Optimizing cells in module \fifo_no_scan.
+    Consolidated identical input bits for $mux cell $procmux$113:
+      Old ports: A=16'0000000000000000, B=16'1111111111111111, Y=$procmux$113_Y
+      New ports: A=1'0, B=1'1, Y=$procmux$113_Y [0]
+      New connections: $procmux$113_Y [15:1] = { $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] $procmux$113_Y [0] }
+  Optimizing cells in module \fifo_no_scan.
+    Consolidated identical input bits for $mux cell $auto$proc_memwr.cc:58:proc_memwr$205:
+      Old ports: A=16'0000000000000000, B=$1$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_EN[15:0]$18, Y=$auto$rtlil.cc:2914:Mux$206
+      New ports: A=1'0, B=$procmux$113_Y [0], Y=$auto$rtlil.cc:2914:Mux$206 [0]
+      New connections: $auto$rtlil.cc:2914:Mux$206 [15:1] = { $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] $auto$rtlil.cc:2914:Mux$206 [0] }
+  Optimizing cells in module \fifo_no_scan.
+Performed a total of 4 changes.
+
+6.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\asy_fifo_scan'.
+Finding identical cells in module `\scan_ff'.
+Finding identical cells in module `\fifo_no_scan'.
+Removed a total of 0 cells.
+
+6.6. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[2].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[2].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[2].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[13].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[13].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[13].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[3].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[3].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[3].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[10].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[10].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[10].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[4].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[4].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[4].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[15].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[15].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[15].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[5].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[5].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[5].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[11].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[11].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[11].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[6].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[6].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[6].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[14].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[14].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[14].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[7].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[7].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[7].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[12].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[12].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[12].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[8].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[8].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[8].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[0].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[0].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[0].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[1].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[1].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[1].u_rd_data_ff.q).
+Adding EN signal on $flatten\GEN_RD_DATA_SCAN[9].u_rd_data_ff.$procdff$140 ($adff) from module asy_fifo_scan (D = $flatten\GEN_RD_DATA_SCAN[9].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_Y, Q = \GEN_RD_DATA_SCAN[9].u_rd_data_ff.q).
+Adding EN signal on $procdff$155 ($adff) from module fifo_no_scan (D = $memrd$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:92$34_DATA, Q = \rd_data).
+
+6.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \asy_fifo_scan..
+Finding unused cells or wires in module \scan_ff..
+Finding unused cells or wires in module \fifo_no_scan..
+Removed 17 unused cells and 409 unused wires.
+<suppressed ~20 debug messages>
+
+6.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module asy_fifo_scan.
+<suppressed ~16 debug messages>
+Optimizing module fifo_no_scan.
+Optimizing module scan_ff.
+
+6.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+6.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \asy_fifo_scan..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fifo_no_scan..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \scan_ff..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~68 debug messages>
+
+6.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \asy_fifo_scan.
+  Optimizing cells in module \fifo_no_scan.
+  Optimizing cells in module \scan_ff.
+Performed a total of 0 changes.
+
+6.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\asy_fifo_scan'.
+Finding identical cells in module `\fifo_no_scan'.
+Finding identical cells in module `\scan_ff'.
+Removed a total of 0 cells.
+
+6.13. Executing OPT_DFF pass (perform DFF optimizations).
+
+6.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \asy_fifo_scan..
+Finding unused cells or wires in module \fifo_no_scan..
+Finding unused cells or wires in module \scan_ff..
+
+6.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module asy_fifo_scan.
+Optimizing module fifo_no_scan.
+Optimizing module scan_ff.
+
+6.16. Finished OPT passes. (There is nothing left to do.)
+
+7. Executing MEMORY pass.
+
+7.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+7.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+7.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+  Analyzing asy_fifo_scan.mem write port 0.
+  Analyzing fifo_no_scan.mem write port 0.
+
+7.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+7.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+Checking read port `\mem'[0] in module `\asy_fifo_scan': no output FF found.
+Checking read port address `\mem'[0] in module `\asy_fifo_scan': address FF has async set and/or reset, not supported.
+Checking read port `\mem'[0] in module `\fifo_no_scan': merging output FF to cell.
+
+7.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \asy_fifo_scan..
+Finding unused cells or wires in module \fifo_no_scan..
+Finding unused cells or wires in module \scan_ff..
+Removed 1 unused cells and 17 unused wires.
+<suppressed ~2 debug messages>
+
+7.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+7.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+7.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \asy_fifo_scan..
+Finding unused cells or wires in module \fifo_no_scan..
+Finding unused cells or wires in module \scan_ff..
+
+7.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+7.11. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+Mapping memory \mem in module \asy_fifo_scan:
+  created 16 $dff cells and 0 static cells of width 16.
+  read interface: 0 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+Mapping memory \mem in module \fifo_no_scan:
+  created 16 $dff cells and 0 static cells of width 16.
+Extracted data FF from read port 0 of fifo_no_scan.mem: $\mem$rdreg[0]
+  read interface: 1 $dff and 15 $mux cells.
+  write interface: 16 write mux blocks.
+
+8. Executing OPT pass (performing simple optimizations).
+
+8.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module asy_fifo_scan.
+<suppressed ~8 debug messages>
+Optimizing module fifo_no_scan.
+<suppressed ~9 debug messages>
+Optimizing module scan_ff.
+
+8.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\asy_fifo_scan'.
+Finding identical cells in module `\fifo_no_scan'.
+Finding identical cells in module `\scan_ff'.
+Removed a total of 0 cells.
+
+8.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \asy_fifo_scan..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fifo_no_scan..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \scan_ff..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+8.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \asy_fifo_scan.
+  Optimizing cells in module \fifo_no_scan.
+  Optimizing cells in module \scan_ff.
+Performed a total of 0 changes.
+
+8.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\asy_fifo_scan'.
+Finding identical cells in module `\fifo_no_scan'.
+Finding identical cells in module `\scan_ff'.
+Removed a total of 0 cells.
+
+8.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \asy_fifo_scan..
+Finding unused cells or wires in module \fifo_no_scan..
+Finding unused cells or wires in module \scan_ff..
+Removed 1 unused cells and 73 unused wires.
+<suppressed ~3 debug messages>
+
+8.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module asy_fifo_scan.
+Optimizing module fifo_no_scan.
+Optimizing module scan_ff.
+
+8.9. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \asy_fifo_scan..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fifo_no_scan..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \scan_ff..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~101 debug messages>
+
+8.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \asy_fifo_scan.
+  Optimizing cells in module \fifo_no_scan.
+  Optimizing cells in module \scan_ff.
+Performed a total of 0 changes.
+
+8.12. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\asy_fifo_scan'.
+Finding identical cells in module `\fifo_no_scan'.
+Finding identical cells in module `\scan_ff'.
+Removed a total of 0 cells.
+
+8.13. Executing OPT_DFF pass (perform DFF optimizations).
+Adding EN signal on $memory\mem[9]$359 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[9]).
+Adding EN signal on $memory\mem[8]$357 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[8]).
+Adding EN signal on $memory\mem[7]$355 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[7]).
+Adding EN signal on $memory\mem[6]$353 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[6]).
+Adding EN signal on $memory\mem[5]$351 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[5]).
+Adding EN signal on $memory\mem[4]$349 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[4]).
+Adding EN signal on $memory\mem[3]$347 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[3]).
+Adding EN signal on $memory\mem[2]$345 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[2]).
+Adding EN signal on $memory\mem[1]$343 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[1]).
+Adding EN signal on $memory\mem[15]$371 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[15]).
+Adding EN signal on $memory\mem[14]$369 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[14]).
+Adding EN signal on $memory\mem[13]$367 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[13]).
+Adding EN signal on $memory\mem[12]$365 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[12]).
+Adding EN signal on $memory\mem[11]$363 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[11]).
+Adding EN signal on $memory\mem[10]$361 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[10]).
+Adding EN signal on $memory\mem[0]$341 ($dff) from module asy_fifo_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q = \mem[0]).
+Adding EN signal on $memory\mem[9]$564 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[9]).
+Adding EN signal on $memory\mem[8]$562 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[8]).
+Adding EN signal on $memory\mem[7]$560 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[7]).
+Adding EN signal on $memory\mem[6]$558 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[6]).
+Adding EN signal on $memory\mem[5]$556 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[5]).
+Adding EN signal on $memory\mem[4]$554 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[4]).
+Adding EN signal on $memory\mem[3]$552 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[3]).
+Adding EN signal on $memory\mem[2]$550 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[2]).
+Adding EN signal on $memory\mem[1]$548 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[1]).
+Adding EN signal on $memory\mem[15]$576 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[15]).
+Adding EN signal on $memory\mem[14]$574 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[14]).
+Adding EN signal on $memory\mem[13]$572 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[13]).
+Adding EN signal on $memory\mem[12]$570 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[12]).
+Adding EN signal on $memory\mem[11]$568 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[11]).
+Adding EN signal on $memory\mem[10]$566 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[10]).
+Adding EN signal on $memory\mem[0]$546 ($dff) from module fifo_no_scan (D = $0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q = \mem[0]).
+
+8.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \asy_fifo_scan..
+Finding unused cells or wires in module \fifo_no_scan..
+Finding unused cells or wires in module \scan_ff..
+Removed 32 unused cells and 32 unused wires.
+<suppressed ~34 debug messages>
+
+8.15. Executing OPT_EXPR pass (perform const folding).
+Optimizing module asy_fifo_scan.
+Optimizing module fifo_no_scan.
+Optimizing module scan_ff.
+
+8.16. Rerunning OPT passes. (Maybe there is more to do..)
+
+8.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \asy_fifo_scan..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \fifo_no_scan..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Running muxtree optimizer on module \scan_ff..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~69 debug messages>
+
+8.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \asy_fifo_scan.
+  Optimizing cells in module \fifo_no_scan.
+  Optimizing cells in module \scan_ff.
+Performed a total of 0 changes.
+
+8.19. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\asy_fifo_scan'.
+Finding identical cells in module `\fifo_no_scan'.
+Finding identical cells in module `\scan_ff'.
+Removed a total of 0 cells.
+
+8.20. Executing OPT_DFF pass (perform DFF optimizations).
+
+8.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \asy_fifo_scan..
+Finding unused cells or wires in module \fifo_no_scan..
+Finding unused cells or wires in module \scan_ff..
+
+8.22. Executing OPT_EXPR pass (perform const folding).
+Optimizing module asy_fifo_scan.
+Optimizing module fifo_no_scan.
+Optimizing module scan_ff.
+
+8.23. Finished OPT passes. (There is nothing left to do.)
+
+9. Executing CLK2FFLOGIC pass (convert clocked FFs to generic $ff cells).
+
+9.1. Executing PEEPOPT pass (run peephole optimizers).
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$271 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[2].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[2].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$274 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[13].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[13].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$277 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[3].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[3].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$280 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[10].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[10].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$283 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[4].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[4].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$286 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[15].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[15].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$289 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[5].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[5].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$292 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[11].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[11].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$295 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[6].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[6].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$298 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[14].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[14].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$301 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[7].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[7].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$304 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[12].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[12].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$307 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[8].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[8].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$310 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[0].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[0].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$313 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[1].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[1].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$316 ($adffe): CLK=\rd_clk, D=\GEN_RD_DATA_SCAN[9].u_rd_data_ff.d_mux, Q=\GEN_RD_DATA_SCAN[9].u_rd_data_ff.q
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$751 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[9]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$752 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[8]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$753 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[7]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$754 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[6]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$755 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[5]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$756 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[4]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$757 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[3]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$758 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[2]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$759 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[1]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$760 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[15]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$761 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[14]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$762 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[13]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$763 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[12]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$764 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[11]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$765 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[10]
+Replacing asy_fifo_scan.$auto$ff.cc:266:slice$766 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:82$59_DATA[15:0]$70, Q=\mem[0]
+Replacing asy_fifo_scan.$flatten\GEN_RD_BIN_SCAN[0].u_rd_bin_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_RD_BIN_SCAN[0].u_rd_bin_ff.d_mux, Q=\GEN_RD_BIN_SCAN[0].u_rd_bin_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_BIN_SCAN[1].u_rd_bin_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_RD_BIN_SCAN[1].u_rd_bin_ff.d_mux, Q=\GEN_RD_BIN_SCAN[1].u_rd_bin_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_BIN_SCAN[2].u_rd_bin_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_RD_BIN_SCAN[2].u_rd_bin_ff.d_mux, Q=\GEN_RD_BIN_SCAN[2].u_rd_bin_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_BIN_SCAN[3].u_rd_bin_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_RD_BIN_SCAN[3].u_rd_bin_ff.d_mux, Q=\GEN_RD_BIN_SCAN[3].u_rd_bin_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_BIN_SCAN[4].u_rd_bin_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_RD_BIN_SCAN[4].u_rd_bin_ff.d_mux, Q=\GEN_RD_BIN_SCAN[4].u_rd_bin_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SCAN[0].u_rd_gray_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_RD_GRAY_SCAN[0].u_rd_gray_ff.d_mux, Q=\GEN_RD_GRAY_SCAN[0].u_rd_gray_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SCAN[1].u_rd_gray_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_RD_GRAY_SCAN[1].u_rd_gray_ff.d_mux, Q=\GEN_RD_GRAY_SCAN[1].u_rd_gray_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SCAN[2].u_rd_gray_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_RD_GRAY_SCAN[2].u_rd_gray_ff.d_mux, Q=\GEN_RD_GRAY_SCAN[2].u_rd_gray_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SCAN[3].u_rd_gray_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_RD_GRAY_SCAN[3].u_rd_gray_ff.d_mux, Q=\GEN_RD_GRAY_SCAN[3].u_rd_gray_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SCAN[4].u_rd_gray_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_RD_GRAY_SCAN[4].u_rd_gray_ff.d_mux, Q=\GEN_RD_GRAY_SCAN[4].u_rd_gray_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SYNC1_SCAN[0].u_rd_gray_sync1_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_RD_GRAY_SYNC1_SCAN[0].u_rd_gray_sync1_ff.d_mux, Q=\GEN_RD_GRAY_SYNC1_SCAN[0].u_rd_gray_sync1_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SYNC1_SCAN[1].u_rd_gray_sync1_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_RD_GRAY_SYNC1_SCAN[1].u_rd_gray_sync1_ff.d_mux, Q=\GEN_RD_GRAY_SYNC1_SCAN[1].u_rd_gray_sync1_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SYNC1_SCAN[2].u_rd_gray_sync1_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_RD_GRAY_SYNC1_SCAN[2].u_rd_gray_sync1_ff.d_mux, Q=\GEN_RD_GRAY_SYNC1_SCAN[2].u_rd_gray_sync1_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SYNC1_SCAN[3].u_rd_gray_sync1_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_RD_GRAY_SYNC1_SCAN[3].u_rd_gray_sync1_ff.d_mux, Q=\GEN_RD_GRAY_SYNC1_SCAN[3].u_rd_gray_sync1_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SYNC1_SCAN[4].u_rd_gray_sync1_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_RD_GRAY_SYNC1_SCAN[4].u_rd_gray_sync1_ff.d_mux, Q=\GEN_RD_GRAY_SYNC1_SCAN[4].u_rd_gray_sync1_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SYNC2_SCAN[0].u_rd_gray_sync2_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_RD_GRAY_SYNC2_SCAN[0].u_rd_gray_sync2_ff.d_mux, Q=\GEN_RD_GRAY_SYNC2_SCAN[0].u_rd_gray_sync2_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SYNC2_SCAN[1].u_rd_gray_sync2_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_RD_GRAY_SYNC2_SCAN[1].u_rd_gray_sync2_ff.d_mux, Q=\GEN_RD_GRAY_SYNC2_SCAN[1].u_rd_gray_sync2_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SYNC2_SCAN[2].u_rd_gray_sync2_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_RD_GRAY_SYNC2_SCAN[2].u_rd_gray_sync2_ff.d_mux, Q=\GEN_RD_GRAY_SYNC2_SCAN[2].u_rd_gray_sync2_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SYNC2_SCAN[3].u_rd_gray_sync2_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_RD_GRAY_SYNC2_SCAN[3].u_rd_gray_sync2_ff.d_mux, Q=\GEN_RD_GRAY_SYNC2_SCAN[3].u_rd_gray_sync2_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_RD_GRAY_SYNC2_SCAN[4].u_rd_gray_sync2_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_RD_GRAY_SYNC2_SCAN[4].u_rd_gray_sync2_ff.d_mux, Q=\GEN_RD_GRAY_SYNC2_SCAN[4].u_rd_gray_sync2_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_BIN_SCAN[0].u_wr_bin_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_WR_BIN_SCAN[0].u_wr_bin_ff.d_mux, Q=\GEN_WR_BIN_SCAN[0].u_wr_bin_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_BIN_SCAN[1].u_wr_bin_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_WR_BIN_SCAN[1].u_wr_bin_ff.d_mux, Q=\GEN_WR_BIN_SCAN[1].u_wr_bin_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_BIN_SCAN[2].u_wr_bin_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_WR_BIN_SCAN[2].u_wr_bin_ff.d_mux, Q=\GEN_WR_BIN_SCAN[2].u_wr_bin_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_BIN_SCAN[3].u_wr_bin_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_WR_BIN_SCAN[3].u_wr_bin_ff.d_mux, Q=\GEN_WR_BIN_SCAN[3].u_wr_bin_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_BIN_SCAN[4].u_wr_bin_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_WR_BIN_SCAN[4].u_wr_bin_ff.d_mux, Q=\GEN_WR_BIN_SCAN[4].u_wr_bin_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SCAN[0].u_wr_gray_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_WR_GRAY_SCAN[0].u_wr_gray_ff.d_mux, Q=\GEN_WR_GRAY_SCAN[0].u_wr_gray_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SCAN[1].u_wr_gray_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_WR_GRAY_SCAN[1].u_wr_gray_ff.d_mux, Q=\GEN_WR_GRAY_SCAN[1].u_wr_gray_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SCAN[2].u_wr_gray_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_WR_GRAY_SCAN[2].u_wr_gray_ff.d_mux, Q=\GEN_WR_GRAY_SCAN[2].u_wr_gray_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SCAN[3].u_wr_gray_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_WR_GRAY_SCAN[3].u_wr_gray_ff.d_mux, Q=\GEN_WR_GRAY_SCAN[3].u_wr_gray_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SCAN[4].u_wr_gray_ff.$procdff$140 ($adff): CLK=\wr_clk, D=\GEN_WR_GRAY_SCAN[4].u_wr_gray_ff.d_mux, Q=\GEN_WR_GRAY_SCAN[4].u_wr_gray_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SYNC1_SCAN[0].u_wr_gray_sync1_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_WR_GRAY_SYNC1_SCAN[0].u_wr_gray_sync1_ff.d_mux, Q=\GEN_WR_GRAY_SYNC1_SCAN[0].u_wr_gray_sync1_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SYNC1_SCAN[1].u_wr_gray_sync1_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_WR_GRAY_SYNC1_SCAN[1].u_wr_gray_sync1_ff.d_mux, Q=\GEN_WR_GRAY_SYNC1_SCAN[1].u_wr_gray_sync1_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SYNC1_SCAN[2].u_wr_gray_sync1_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_WR_GRAY_SYNC1_SCAN[2].u_wr_gray_sync1_ff.d_mux, Q=\GEN_WR_GRAY_SYNC1_SCAN[2].u_wr_gray_sync1_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SYNC1_SCAN[3].u_wr_gray_sync1_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_WR_GRAY_SYNC1_SCAN[3].u_wr_gray_sync1_ff.d_mux, Q=\GEN_WR_GRAY_SYNC1_SCAN[3].u_wr_gray_sync1_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SYNC1_SCAN[4].u_wr_gray_sync1_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_WR_GRAY_SYNC1_SCAN[4].u_wr_gray_sync1_ff.d_mux, Q=\GEN_WR_GRAY_SYNC1_SCAN[4].u_wr_gray_sync1_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SYNC2_SCAN[0].u_wr_gray_sync2_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_WR_GRAY_SYNC2_SCAN[0].u_wr_gray_sync2_ff.d_mux, Q=\GEN_WR_GRAY_SYNC2_SCAN[0].u_wr_gray_sync2_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SYNC2_SCAN[1].u_wr_gray_sync2_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_WR_GRAY_SYNC2_SCAN[1].u_wr_gray_sync2_ff.d_mux, Q=\GEN_WR_GRAY_SYNC2_SCAN[1].u_wr_gray_sync2_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SYNC2_SCAN[2].u_wr_gray_sync2_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_WR_GRAY_SYNC2_SCAN[2].u_wr_gray_sync2_ff.d_mux, Q=\GEN_WR_GRAY_SYNC2_SCAN[2].u_wr_gray_sync2_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SYNC2_SCAN[3].u_wr_gray_sync2_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_WR_GRAY_SYNC2_SCAN[3].u_wr_gray_sync2_ff.d_mux, Q=\GEN_WR_GRAY_SYNC2_SCAN[3].u_wr_gray_sync2_ff.q
+Replacing asy_fifo_scan.$flatten\GEN_WR_GRAY_SYNC2_SCAN[4].u_wr_gray_sync2_ff.$procdff$140 ($adff): CLK=\rd_clk, D=\GEN_WR_GRAY_SYNC2_SCAN[4].u_wr_gray_sync2_ff.d_mux, Q=\GEN_WR_GRAY_SYNC2_SCAN[4].u_wr_gray_sync2_ff.q
+Replacing fifo_no_scan.$\mem$rdreg[0] ($adffe): CLK=\rd_clk, D=$\mem$rdreg[0]$d, Q=\rd_data
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$767 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[9]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$768 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[8]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$769 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[7]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$770 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[6]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$771 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[5]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$772 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[4]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$773 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[3]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$774 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[2]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$775 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[1]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$776 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[15]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$777 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[14]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$778 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[13]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$779 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[12]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$780 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[11]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$781 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[10]
+Replacing fifo_no_scan.$auto$ff.cc:266:slice$782 ($dffe): CLK=\wr_clk, D=$0$memwr$\mem$fifo/fifo_scan_inser/fifo_no_scan.v:63$5_DATA[15:0]$14, Q=\mem[0]
+Replacing fifo_no_scan.$procdff$145 ($adff): CLK=\rd_clk, D=\wr_gray, Q=\wr_gray_sync1
+Replacing fifo_no_scan.$procdff$150 ($adff): CLK=\rd_clk, D=\wr_gray_sync1, Q=\wr_gray_sync2
+Replacing fifo_no_scan.$procdff$160 ($adff): CLK=\rd_clk, D=\rd_bin_next, Q=\rd_bin
+Replacing fifo_no_scan.$procdff$165 ($adff): CLK=\rd_clk, D=\bin2gray$func$fifo/fifo_scan_inser/fifo_no_scan.v:80$2.$result, Q=\rd_gray
+Replacing fifo_no_scan.$procdff$170 ($adff): CLK=\wr_clk, D=\rd_gray, Q=\rd_gray_sync1
+Replacing fifo_no_scan.$procdff$175 ($adff): CLK=\wr_clk, D=\rd_gray_sync1, Q=\rd_gray_sync2
+Replacing fifo_no_scan.$procdff$195 ($adff): CLK=\wr_clk, D=\wr_bin_next, Q=\wr_bin
+Replacing fifo_no_scan.$procdff$200 ($adff): CLK=\wr_clk, D=\bin2gray$func$fifo/fifo_scan_inser/fifo_no_scan.v:47$1.$result, Q=\wr_gray
+Replacing scan_ff.$procdff$140 ($adff): CLK=\clk, D=\d_mux, Q=\q
+
+10. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \asy_fifo_scan..
+Finding unused cells or wires in module \fifo_no_scan..
+Finding unused cells or wires in module \scan_ff..
+Removed 0 unused cells and 98 unused wires.
+<suppressed ~3 debug messages>
+
+11. Executing EQUIV_MAKE pass (creating equiv checking module).
+Presumably equivalent wires: empty_gold (\empty_gold), empty_gate (\empty_gate) -> empty
+Presumably equivalent wires: full_gold (\full_gold), full_gate (\full_gate) -> full
+Presumably equivalent wires: mem[0]_gold (\mem[0]_gold), mem[0]_gate (\mem[0]_gate) -> mem[0]
+Presumably equivalent wires: mem[10]_gold (\mem[10]_gold), mem[10]_gate (\mem[10]_gate) -> mem[10]
+Presumably equivalent wires: mem[11]_gold (\mem[11]_gold), mem[11]_gate (\mem[11]_gate) -> mem[11]
+Presumably equivalent wires: mem[12]_gold (\mem[12]_gold), mem[12]_gate (\mem[12]_gate) -> mem[12]
+Presumably equivalent wires: mem[13]_gold (\mem[13]_gold), mem[13]_gate (\mem[13]_gate) -> mem[13]
+Presumably equivalent wires: mem[14]_gold (\mem[14]_gold), mem[14]_gate (\mem[14]_gate) -> mem[14]
+Presumably equivalent wires: mem[15]_gold (\mem[15]_gold), mem[15]_gate (\mem[15]_gate) -> mem[15]
+Presumably equivalent wires: mem[1]_gold (\mem[1]_gold), mem[1]_gate (\mem[1]_gate) -> mem[1]
+Presumably equivalent wires: mem[2]_gold (\mem[2]_gold), mem[2]_gate (\mem[2]_gate) -> mem[2]
+Presumably equivalent wires: mem[3]_gold (\mem[3]_gold), mem[3]_gate (\mem[3]_gate) -> mem[3]
+Presumably equivalent wires: mem[4]_gold (\mem[4]_gold), mem[4]_gate (\mem[4]_gate) -> mem[4]
+Presumably equivalent wires: mem[5]_gold (\mem[5]_gold), mem[5]_gate (\mem[5]_gate) -> mem[5]
+Presumably equivalent wires: mem[6]_gold (\mem[6]_gold), mem[6]_gate (\mem[6]_gate) -> mem[6]
+Presumably equivalent wires: mem[7]_gold (\mem[7]_gold), mem[7]_gate (\mem[7]_gate) -> mem[7]
+Presumably equivalent wires: mem[8]_gold (\mem[8]_gold), mem[8]_gate (\mem[8]_gate) -> mem[8]
+Presumably equivalent wires: mem[9]_gold (\mem[9]_gold), mem[9]_gate (\mem[9]_gate) -> mem[9]
+Presumably equivalent wires: rd_bin_gold (\rd_bin_gold), rd_bin_gate ({ \GEN_RD_BIN_SCAN[4].u_rd_bin_ff.q_gate \GEN_RD_BIN_SCAN[3].u_rd_bin_ff.q_gate \GEN_RD_BIN_SCAN[2].u_rd_bin_ff.q_gate \GEN_RD_BIN_SCAN[1].u_rd_bin_ff.q_gate \GEN_RD_BIN_SCAN[0].u_rd_bin_ff.q_gate }) -> rd_bin
+Presumably equivalent wires: rd_bin_next_gold (\rd_bin_next_gold), rd_bin_next_gate (\rd_bin_next_gate) -> rd_bin_next
+Presumably equivalent wires: rd_clk_gold (\rd_clk_gold), rd_clk_gate (\rd_clk_gate) -> rd_clk
+Presumably equivalent wires: rd_data_gold (\rd_data_gold), rd_data_gate ({ \GEN_RD_DATA_SCAN[15].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[14].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[13].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[12].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[11].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[10].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[9].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[8].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[7].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[6].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[5].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[4].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[3].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[2].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[1].u_rd_data_ff.q_gate \GEN_RD_DATA_SCAN[0].u_rd_data_ff.q_gate }) -> rd_data
+Presumably equivalent wires: rd_en_gold (\rd_en_gold), rd_en_gate (\rd_en_gate) -> rd_en
+Presumably equivalent wires: rd_gray_gold (\rd_gray_gold), rd_gray_gate ({ \GEN_RD_GRAY_SCAN[4].u_rd_gray_ff.q_gate \GEN_RD_GRAY_SCAN[3].u_rd_gray_ff.q_gate \GEN_RD_GRAY_SCAN[2].u_rd_gray_ff.q_gate \GEN_RD_GRAY_SCAN[1].u_rd_gray_ff.q_gate \GEN_RD_GRAY_SCAN[0].u_rd_gray_ff.q_gate }) -> rd_gray
+Presumably equivalent wires: rd_gray_next_gold (\bin2gray$func$fifo/fifo_scan_inser/fifo_no_scan.v:80$2.$result_gold), rd_gray_next_gate (\bin2gray$func$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:74$56.$result_gate) -> rd_gray_next
+Presumably equivalent wires: rd_gray_sync1_gold (\rd_gray_sync1_gold), rd_gray_sync1_gate ({ \GEN_RD_GRAY_SYNC1_SCAN[4].u_rd_gray_sync1_ff.q_gate \GEN_RD_GRAY_SYNC1_SCAN[3].u_rd_gray_sync1_ff.q_gate \GEN_RD_GRAY_SYNC1_SCAN[2].u_rd_gray_sync1_ff.q_gate \GEN_RD_GRAY_SYNC1_SCAN[1].u_rd_gray_sync1_ff.q_gate \GEN_RD_GRAY_SYNC1_SCAN[0].u_rd_gray_sync1_ff.q_gate }) -> rd_gray_sync1
+Presumably equivalent wires: rd_gray_sync2_gold (\rd_gray_sync2_gold), rd_gray_sync2_gate ({ \GEN_RD_GRAY_SYNC2_SCAN[4].u_rd_gray_sync2_ff.q_gate \GEN_RD_GRAY_SYNC2_SCAN[3].u_rd_gray_sync2_ff.q_gate \GEN_RD_GRAY_SYNC2_SCAN[2].u_rd_gray_sync2_ff.q_gate \GEN_RD_GRAY_SYNC2_SCAN[1].u_rd_gray_sync2_ff.q_gate \GEN_RD_GRAY_SYNC2_SCAN[0].u_rd_gray_sync2_ff.q_gate }) -> rd_gray_sync2
+Presumably equivalent wires: rd_rst_n_gold (\rd_rst_n_gold), rd_rst_n_gate (\rd_rst_n_gate) -> rd_rst_n
+Presumably equivalent wires: wr_bin_gold (\wr_bin_gold), wr_bin_gate ({ \GEN_WR_BIN_SCAN[4].u_wr_bin_ff.q_gate \GEN_WR_BIN_SCAN[3].u_wr_bin_ff.q_gate \GEN_WR_BIN_SCAN[2].u_wr_bin_ff.q_gate \GEN_WR_BIN_SCAN[1].u_wr_bin_ff.q_gate \GEN_WR_BIN_SCAN[0].u_wr_bin_ff.q_gate }) -> wr_bin
+Presumably equivalent wires: wr_bin_next_gold (\wr_bin_next_gold), wr_bin_next_gate (\wr_bin_next_gate) -> wr_bin_next
+Presumably equivalent wires: wr_clk_gold (\wr_clk_gold), wr_clk_gate (\wr_clk_gate) -> wr_clk
+Presumably equivalent wires: wr_data_gold (\wr_data_gold), wr_data_gate (\wr_data_gate) -> wr_data
+Presumably equivalent wires: wr_en_gold (\wr_en_gold), wr_en_gate (\wr_en_gate) -> wr_en
+Presumably equivalent wires: wr_gray_gold (\wr_gray_gold), wr_gray_gate ({ \GEN_WR_GRAY_SCAN[4].u_wr_gray_ff.q_gate \GEN_WR_GRAY_SCAN[3].u_wr_gray_ff.q_gate \GEN_WR_GRAY_SCAN[2].u_wr_gray_ff.q_gate \GEN_WR_GRAY_SCAN[1].u_wr_gray_ff.q_gate \GEN_WR_GRAY_SCAN[0].u_wr_gray_ff.q_gate }) -> wr_gray
+Presumably equivalent wires: wr_gray_next_gold (\bin2gray$func$fifo/fifo_scan_inser/fifo_no_scan.v:47$1.$result_gold), wr_gray_next_gate (\bin2gray$func$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:71$55.$result_gate) -> wr_gray_next
+Presumably equivalent wires: wr_gray_sync1_gold (\wr_gray_sync1_gold), wr_gray_sync1_gate ({ \GEN_WR_GRAY_SYNC1_SCAN[4].u_wr_gray_sync1_ff.q_gate \GEN_WR_GRAY_SYNC1_SCAN[3].u_wr_gray_sync1_ff.q_gate \GEN_WR_GRAY_SYNC1_SCAN[2].u_wr_gray_sync1_ff.q_gate \GEN_WR_GRAY_SYNC1_SCAN[1].u_wr_gray_sync1_ff.q_gate \GEN_WR_GRAY_SYNC1_SCAN[0].u_wr_gray_sync1_ff.q_gate }) -> wr_gray_sync1
+Presumably equivalent wires: wr_gray_sync2_gold (\wr_gray_sync2_gold), wr_gray_sync2_gate ({ \GEN_WR_GRAY_SYNC2_SCAN[4].u_wr_gray_sync2_ff.q_gate \GEN_WR_GRAY_SYNC2_SCAN[3].u_wr_gray_sync2_ff.q_gate \GEN_WR_GRAY_SYNC2_SCAN[2].u_wr_gray_sync2_ff.q_gate \GEN_WR_GRAY_SYNC2_SCAN[1].u_wr_gray_sync2_ff.q_gate \GEN_WR_GRAY_SYNC2_SCAN[0].u_wr_gray_sync2_ff.q_gate }) -> wr_gray_sync2
+Presumably equivalent wires: wr_rst_n_gold (\wr_rst_n_gold), wr_rst_n_gate (\wr_rst_n_gate) -> wr_rst_n
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1006_gate ($ff): \GEN_RD_DATA_SCAN[12].u_rd_data_ff.q_gate -> \rd_data [12]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1026_gate ($ff): \GEN_RD_DATA_SCAN[8].u_rd_data_ff.q_gate -> \rd_data [8]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1046_gate ($ff): \GEN_RD_DATA_SCAN[0].u_rd_data_ff.q_gate -> \rd_data [0]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1066_gate ($ff): \GEN_RD_DATA_SCAN[1].u_rd_data_ff.q_gate -> \rd_data [1]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1086_gate ($ff): \GEN_RD_DATA_SCAN[9].u_rd_data_ff.q_gate -> \rd_data [9]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1106_gate ($ff): \mem[9]_gate -> \mem[9]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1118_gate ($ff): \mem[8]_gate -> \mem[8]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1130_gate ($ff): \mem[7]_gate -> \mem[7]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1142_gate ($ff): \mem[6]_gate -> \mem[6]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1154_gate ($ff): \mem[5]_gate -> \mem[5]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1166_gate ($ff): \mem[4]_gate -> \mem[4]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1178_gate ($ff): \mem[3]_gate -> \mem[3]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1190_gate ($ff): \mem[2]_gate -> \mem[2]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1202_gate ($ff): \mem[1]_gate -> \mem[1]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1214_gate ($ff): \mem[15]_gate -> \mem[15]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1226_gate ($ff): \mem[14]_gate -> \mem[14]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1238_gate ($ff): \mem[13]_gate -> \mem[13]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1250_gate ($ff): \mem[12]_gate -> \mem[12]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1262_gate ($ff): \mem[11]_gate -> \mem[11]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1274_gate ($ff): \mem[10]_gate -> \mem[10]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$1286_gate ($ff): \mem[0]_gate -> \mem[0]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$786_gate ($ff): \GEN_RD_DATA_SCAN[2].u_rd_data_ff.q_gate -> \rd_data [2]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$806_gate ($ff): \GEN_RD_DATA_SCAN[13].u_rd_data_ff.q_gate -> \rd_data [13]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$826_gate ($ff): \GEN_RD_DATA_SCAN[3].u_rd_data_ff.q_gate -> \rd_data [3]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$846_gate ($ff): \GEN_RD_DATA_SCAN[10].u_rd_data_ff.q_gate -> \rd_data [10]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$866_gate ($ff): \GEN_RD_DATA_SCAN[4].u_rd_data_ff.q_gate -> \rd_data [4]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$886_gate ($ff): \GEN_RD_DATA_SCAN[15].u_rd_data_ff.q_gate -> \rd_data [15]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$906_gate ($ff): \GEN_RD_DATA_SCAN[5].u_rd_data_ff.q_gate -> \rd_data [5]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$926_gate ($ff): \GEN_RD_DATA_SCAN[11].u_rd_data_ff.q_gate -> \rd_data [11]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$946_gate ($ff): \GEN_RD_DATA_SCAN[6].u_rd_data_ff.q_gate -> \rd_data [6]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$966_gate ($ff): \GEN_RD_DATA_SCAN[14].u_rd_data_ff.q_gate -> \rd_data [14]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$986_gate ($ff): \GEN_RD_DATA_SCAN[7].u_rd_data_ff.q_gate -> \rd_data [7]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1003_gate ($mux): \GEN_RD_DATA_SCAN[12].u_rd_data_ff.q_gate -> \rd_data [12]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1023_gate ($mux): \GEN_RD_DATA_SCAN[8].u_rd_data_ff.q_gate -> \rd_data [8]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1043_gate ($mux): \GEN_RD_DATA_SCAN[0].u_rd_data_ff.q_gate -> \rd_data [0]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1063_gate ($mux): \GEN_RD_DATA_SCAN[1].u_rd_data_ff.q_gate -> \rd_data [1]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1083_gate ($mux): \GEN_RD_DATA_SCAN[9].u_rd_data_ff.q_gate -> \rd_data [9]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1103_gate ($mux): \mem[9]_gate -> \mem[9]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1115_gate ($mux): \mem[8]_gate -> \mem[8]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1127_gate ($mux): \mem[7]_gate -> \mem[7]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1139_gate ($mux): \mem[6]_gate -> \mem[6]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1151_gate ($mux): \mem[5]_gate -> \mem[5]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1163_gate ($mux): \mem[4]_gate -> \mem[4]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1175_gate ($mux): \mem[3]_gate -> \mem[3]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1187_gate ($mux): \mem[2]_gate -> \mem[2]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1199_gate ($mux): \mem[1]_gate -> \mem[1]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1211_gate ($mux): \mem[15]_gate -> \mem[15]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1223_gate ($mux): \mem[14]_gate -> \mem[14]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1235_gate ($mux): \mem[13]_gate -> \mem[13]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1247_gate ($mux): \mem[12]_gate -> \mem[12]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1259_gate ($mux): \mem[11]_gate -> \mem[11]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1271_gate ($mux): \mem[10]_gate -> \mem[10]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$1283_gate ($mux): \mem[0]_gate -> \mem[0]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$783_gate ($mux): \GEN_RD_DATA_SCAN[2].u_rd_data_ff.q_gate -> \rd_data [2]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$803_gate ($mux): \GEN_RD_DATA_SCAN[13].u_rd_data_ff.q_gate -> \rd_data [13]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$823_gate ($mux): \GEN_RD_DATA_SCAN[3].u_rd_data_ff.q_gate -> \rd_data [3]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$843_gate ($mux): \GEN_RD_DATA_SCAN[10].u_rd_data_ff.q_gate -> \rd_data [10]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$863_gate ($mux): \GEN_RD_DATA_SCAN[4].u_rd_data_ff.q_gate -> \rd_data [4]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$883_gate ($mux): \GEN_RD_DATA_SCAN[15].u_rd_data_ff.q_gate -> \rd_data [15]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$903_gate ($mux): \GEN_RD_DATA_SCAN[5].u_rd_data_ff.q_gate -> \rd_data [5]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$923_gate ($mux): \GEN_RD_DATA_SCAN[11].u_rd_data_ff.q_gate -> \rd_data [11]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$943_gate ($mux): \GEN_RD_DATA_SCAN[6].u_rd_data_ff.q_gate -> \rd_data [6]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$963_gate ($mux): \GEN_RD_DATA_SCAN[14].u_rd_data_ff.q_gate -> \rd_data [14]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$983_gate ($mux): \GEN_RD_DATA_SCAN[7].u_rd_data_ff.q_gate -> \rd_data [7]
+Changing input A of cell $flatten\GEN_RD_BIN_SCAN[0].u_rd_bin_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \rd_bin_next_gate [0] -> \rd_bin_next [0]
+Changing input A of cell $flatten\GEN_RD_BIN_SCAN[1].u_rd_bin_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \rd_bin_next_gate [1] -> \rd_bin_next [1]
+Changing input A of cell $flatten\GEN_RD_BIN_SCAN[2].u_rd_bin_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \rd_bin_next_gate [2] -> \rd_bin_next [2]
+Changing input A of cell $flatten\GEN_RD_BIN_SCAN[3].u_rd_bin_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \rd_bin_next_gate [3] -> \rd_bin_next [3]
+Changing input A of cell $flatten\GEN_RD_BIN_SCAN[4].u_rd_bin_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \rd_bin_next_gate [4] -> \rd_bin_next [4]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[10].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[9].u_rd_data_ff.q_gate -> \rd_data [9]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[11].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[10].u_rd_data_ff.q_gate -> \rd_data [10]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[12].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[11].u_rd_data_ff.q_gate -> \rd_data [11]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[13].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[12].u_rd_data_ff.q_gate -> \rd_data [12]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[14].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[13].u_rd_data_ff.q_gate -> \rd_data [13]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[15].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[14].u_rd_data_ff.q_gate -> \rd_data [14]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[1].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[0].u_rd_data_ff.q_gate -> \rd_data [0]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[2].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[1].u_rd_data_ff.q_gate -> \rd_data [1]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[3].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[2].u_rd_data_ff.q_gate -> \rd_data [2]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[4].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[3].u_rd_data_ff.q_gate -> \rd_data [3]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[5].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[4].u_rd_data_ff.q_gate -> \rd_data [4]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[6].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[5].u_rd_data_ff.q_gate -> \rd_data [5]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[7].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[6].u_rd_data_ff.q_gate -> \rd_data [6]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[8].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[7].u_rd_data_ff.q_gate -> \rd_data [7]
+Changing input B of cell $flatten\GEN_RD_DATA_SCAN[9].u_rd_data_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \GEN_RD_DATA_SCAN[8].u_rd_data_ff.q_gate -> \rd_data [8]
+Changing input A of cell $flatten\GEN_WR_BIN_SCAN[0].u_wr_bin_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \wr_bin_next_gate [0] -> \wr_bin_next [0]
+Changing input A of cell $flatten\GEN_WR_BIN_SCAN[1].u_wr_bin_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \wr_bin_next_gate [1] -> \wr_bin_next [1]
+Changing input A of cell $flatten\GEN_WR_BIN_SCAN[2].u_wr_bin_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \wr_bin_next_gate [2] -> \wr_bin_next [2]
+Changing input A of cell $flatten\GEN_WR_BIN_SCAN[3].u_wr_bin_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \wr_bin_next_gate [3] -> \wr_bin_next [3]
+Changing input A of cell $flatten\GEN_WR_BIN_SCAN[4].u_wr_bin_ff.$ternary$fifo/fifo_scan_inser/dft/scan/scan_ff.v:16$52_gate ($mux): \wr_bin_next_gate [4] -> \wr_bin_next [4]
+Changing input A of cell $logic_not$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:81$77_gate ($logic_not): \full_gate -> \full
+Changing input A of cell $logic_not$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:89$82_gate ($logic_not): \empty_gate -> \empty
+Changing input A of cell $memory\mem$rdmux[0][3][0]$394_gate ($mux): \mem[0]_gate -> \mem[0]
+Changing input B of cell $memory\mem$rdmux[0][3][0]$394_gate ($mux): \mem[1]_gate -> \mem[1]
+Changing input A of cell $memory\mem$rdmux[0][3][1]$397_gate ($mux): \mem[2]_gate -> \mem[2]
+Changing input B of cell $memory\mem$rdmux[0][3][1]$397_gate ($mux): \mem[3]_gate -> \mem[3]
+Changing input A of cell $memory\mem$rdmux[0][3][2]$400_gate ($mux): \mem[4]_gate -> \mem[4]
+Changing input B of cell $memory\mem$rdmux[0][3][2]$400_gate ($mux): \mem[5]_gate -> \mem[5]
+Changing input A of cell $memory\mem$rdmux[0][3][3]$403_gate ($mux): \mem[6]_gate -> \mem[6]
+Changing input B of cell $memory\mem$rdmux[0][3][3]$403_gate ($mux): \mem[7]_gate -> \mem[7]
+Changing input A of cell $memory\mem$rdmux[0][3][4]$406_gate ($mux): \mem[8]_gate -> \mem[8]
+Changing input B of cell $memory\mem$rdmux[0][3][4]$406_gate ($mux): \mem[9]_gate -> \mem[9]
+Changing input A of cell $memory\mem$rdmux[0][3][5]$409_gate ($mux): \mem[10]_gate -> \mem[10]
+Changing input B of cell $memory\mem$rdmux[0][3][5]$409_gate ($mux): \mem[11]_gate -> \mem[11]
+Changing input A of cell $memory\mem$rdmux[0][3][6]$412_gate ($mux): \mem[12]_gate -> \mem[12]
+Changing input B of cell $memory\mem$rdmux[0][3][6]$412_gate ($mux): \mem[13]_gate -> \mem[13]
+Changing input A of cell $memory\mem$rdmux[0][3][7]$415_gate ($mux): \mem[14]_gate -> \mem[14]
+Changing input B of cell $memory\mem$rdmux[0][3][7]$415_gate ($mux): \mem[15]_gate -> \mem[15]
+Changing input A of cell $xor$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:60$100_gate ($xor): { 1'0 \rd_bin_next_gate [4:1] } -> { 1'0 \rd_bin_next [4:1] }
+Changing input B of cell $xor$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:60$100_gate ($xor): \rd_bin_next_gate -> \rd_bin_next
+Changing input A of cell $xor$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:60$94_gate ($xor): { 1'0 \wr_bin_next_gate [4:1] } -> { 1'0 \wr_bin_next [4:1] }
+Changing input B of cell $xor$fifo/fifo_scan_inser/dft/scan/asy_fifo_scan.v:60$94_gate ($xor): \wr_bin_next_gate -> \wr_bin_next
+Changing input A of cell $add$fifo/fifo_scan_inser/fifo_no_scan.v:79$28_gold ($add): \rd_bin_gold -> \rd_bin
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2018_gold ($ff): \rd_data_gold -> \rd_data
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2038_gold ($ff): \mem[9]_gold -> \mem[9]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2050_gold ($ff): \mem[8]_gold -> \mem[8]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2062_gold ($ff): \mem[7]_gold -> \mem[7]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2074_gold ($ff): \mem[6]_gold -> \mem[6]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2086_gold ($ff): \mem[5]_gold -> \mem[5]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2098_gold ($ff): \mem[4]_gold -> \mem[4]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2110_gold ($ff): \mem[3]_gold -> \mem[3]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2122_gold ($ff): \mem[2]_gold -> \mem[2]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2134_gold ($ff): \mem[1]_gold -> \mem[1]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2146_gold ($ff): \mem[15]_gold -> \mem[15]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2158_gold ($ff): \mem[14]_gold -> \mem[14]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2170_gold ($ff): \mem[13]_gold -> \mem[13]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2182_gold ($ff): \mem[12]_gold -> \mem[12]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2194_gold ($ff): \mem[11]_gold -> \mem[11]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2206_gold ($ff): \mem[10]_gold -> \mem[10]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2218_gold ($ff): \mem[0]_gold -> \mem[0]
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2228_gold ($ff): \wr_gray_sync1_gold -> \wr_gray_sync1
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2230_gold ($ff): \wr_gray_gold -> \wr_gray
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2246_gold ($ff): \wr_gray_sync2_gold -> \wr_gray_sync2
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2248_gold ($ff): \wr_gray_sync1_gold -> \wr_gray_sync1
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2264_gold ($ff): \rd_bin_gold -> \rd_bin
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2266_gold ($ff): \rd_bin_next_gold -> \rd_bin_next
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2282_gold ($ff): \rd_gray_gold -> \rd_gray
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2300_gold ($ff): \rd_gray_sync1_gold -> \rd_gray_sync1
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2302_gold ($ff): \rd_gray_gold -> \rd_gray
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2318_gold ($ff): \rd_gray_sync2_gold -> \rd_gray_sync2
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2320_gold ($ff): \rd_gray_sync1_gold -> \rd_gray_sync1
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2336_gold ($ff): \wr_bin_gold -> \wr_bin
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2338_gold ($ff): \wr_bin_next_gold -> \wr_bin_next
+Changing input D of cell $auto$clk2fflogic.cc:102:sample_data$2354_gold ($ff): \wr_gray_gold -> \wr_gray
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2015_gold ($mux): \rd_data_gold -> \rd_data
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2035_gold ($mux): \mem[9]_gold -> \mem[9]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2047_gold ($mux): \mem[8]_gold -> \mem[8]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2059_gold ($mux): \mem[7]_gold -> \mem[7]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2071_gold ($mux): \mem[6]_gold -> \mem[6]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2083_gold ($mux): \mem[5]_gold -> \mem[5]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2095_gold ($mux): \mem[4]_gold -> \mem[4]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2107_gold ($mux): \mem[3]_gold -> \mem[3]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2119_gold ($mux): \mem[2]_gold -> \mem[2]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2131_gold ($mux): \mem[1]_gold -> \mem[1]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2143_gold ($mux): \mem[15]_gold -> \mem[15]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2155_gold ($mux): \mem[14]_gold -> \mem[14]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2167_gold ($mux): \mem[13]_gold -> \mem[13]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2179_gold ($mux): \mem[12]_gold -> \mem[12]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2191_gold ($mux): \mem[11]_gold -> \mem[11]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2203_gold ($mux): \mem[10]_gold -> \mem[10]
+Changing input A of cell $auto$ff.cc:504:unmap_ce$2215_gold ($mux): \mem[0]_gold -> \mem[0]
+Changing input A of cell $auto$opt_expr.cc:716:replace_const_cells$209_gold ($not): \rd_gray_sync2_gold [4:3] -> \rd_gray_sync2 [4:3]
+Changing input A of cell $eq$fifo/fifo_scan_inser/fifo_no_scan.v:108$37_gold ($eq): \rd_gray_gold -> \rd_gray
+Changing input B of cell $eq$fifo/fifo_scan_inser/fifo_no_scan.v:108$37_gold ($eq): \wr_gray_sync2_gold -> \wr_gray_sync2
+Changing input A of cell $eq$fifo/fifo_scan_inser/fifo_no_scan.v:111$39_gold ($eq): \wr_gray_gold -> \wr_gray
+Changing input B of cell $eq$fifo/fifo_scan_inser/fifo_no_scan.v:111$39_gold ($eq): { $auto$rtlil.cc:2779:Not$210_gold \rd_gray_sync2_gold [2:0] } -> { $auto$rtlil.cc:2779:Not$210_gold \rd_gray_sync2 [2:0] }
+Changing input A of cell $logic_not$fifo/fifo_scan_inser/fifo_no_scan.v:62$19_gold ($logic_not): \full_gold -> \full
+Changing input A of cell $logic_not$fifo/fifo_scan_inser/fifo_no_scan.v:91$32_gold ($logic_not): \empty_gold -> \empty
+Changing input S of cell $memory\mem$rdmux[0][0][0]$578_gold ($mux): \rd_bin_gold [3] -> \rd_bin [3]
+Changing input S of cell $memory\mem$rdmux[0][1][0]$581_gold ($mux): \rd_bin_gold [2] -> \rd_bin [2]
+Changing input S of cell $memory\mem$rdmux[0][1][1]$584_gold ($mux): \rd_bin_gold [2] -> \rd_bin [2]
+Changing input S of cell $memory\mem$rdmux[0][2][0]$587_gold ($mux): \rd_bin_gold [1] -> \rd_bin [1]
+Changing input S of cell $memory\mem$rdmux[0][2][1]$590_gold ($mux): \rd_bin_gold [1] -> \rd_bin [1]
+Changing input S of cell $memory\mem$rdmux[0][2][2]$593_gold ($mux): \rd_bin_gold [1] -> \rd_bin [1]
+Changing input S of cell $memory\mem$rdmux[0][2][3]$596_gold ($mux): \rd_bin_gold [1] -> \rd_bin [1]
+Changing input A of cell $memory\mem$rdmux[0][3][0]$599_gold ($mux): \mem[0]_gold -> \mem[0]
+Changing input B of cell $memory\mem$rdmux[0][3][0]$599_gold ($mux): \mem[1]_gold -> \mem[1]
+Changing input S of cell $memory\mem$rdmux[0][3][0]$599_gold ($mux): \rd_bin_gold [0] -> \rd_bin [0]
+Changing input A of cell $memory\mem$rdmux[0][3][1]$602_gold ($mux): \mem[2]_gold -> \mem[2]
+Changing input B of cell $memory\mem$rdmux[0][3][1]$602_gold ($mux): \mem[3]_gold -> \mem[3]
+Changing input S of cell $memory\mem$rdmux[0][3][1]$602_gold ($mux): \rd_bin_gold [0] -> \rd_bin [0]
+Changing input A of cell $memory\mem$rdmux[0][3][2]$605_gold ($mux): \mem[4]_gold -> \mem[4]
+Changing input B of cell $memory\mem$rdmux[0][3][2]$605_gold ($mux): \mem[5]_gold -> \mem[5]
+Changing input S of cell $memory\mem$rdmux[0][3][2]$605_gold ($mux): \rd_bin_gold [0] -> \rd_bin [0]
+Changing input A of cell $memory\mem$rdmux[0][3][3]$608_gold ($mux): \mem[6]_gold -> \mem[6]
+Changing input B of cell $memory\mem$rdmux[0][3][3]$608_gold ($mux): \mem[7]_gold -> \mem[7]
+Changing input S of cell $memory\mem$rdmux[0][3][3]$608_gold ($mux): \rd_bin_gold [0] -> \rd_bin [0]
+Changing input A of cell $memory\mem$rdmux[0][3][4]$611_gold ($mux): \mem[8]_gold -> \mem[8]
+Changing input B of cell $memory\mem$rdmux[0][3][4]$611_gold ($mux): \mem[9]_gold -> \mem[9]
+Changing input S of cell $memory\mem$rdmux[0][3][4]$611_gold ($mux): \rd_bin_gold [0] -> \rd_bin [0]
+Changing input A of cell $memory\mem$rdmux[0][3][5]$614_gold ($mux): \mem[10]_gold -> \mem[10]
+Changing input B of cell $memory\mem$rdmux[0][3][5]$614_gold ($mux): \mem[11]_gold -> \mem[11]
+Changing input S of cell $memory\mem$rdmux[0][3][5]$614_gold ($mux): \rd_bin_gold [0] -> \rd_bin [0]
+Changing input A of cell $memory\mem$rdmux[0][3][6]$617_gold ($mux): \mem[12]_gold -> \mem[12]
+Changing input B of cell $memory\mem$rdmux[0][3][6]$617_gold ($mux): \mem[13]_gold -> \mem[13]
+Changing input S of cell $memory\mem$rdmux[0][3][6]$617_gold ($mux): \rd_bin_gold [0] -> \rd_bin [0]
+Changing input A of cell $memory\mem$rdmux[0][3][7]$620_gold ($mux): \mem[14]_gold -> \mem[14]
+Changing input B of cell $memory\mem$rdmux[0][3][7]$620_gold ($mux): \mem[15]_gold -> \mem[15]
+Changing input S of cell $memory\mem$rdmux[0][3][7]$620_gold ($mux): \rd_bin_gold [0] -> \rd_bin [0]
+Changing input B of cell $procmux$119_gold ($mux): \wr_bin_gold [3:0] -> \wr_bin [3:0]
+Changing input A of cell $ternary$fifo/fifo_scan_inser/fifo_no_scan.v:46$9_gold ($mux): \wr_bin_gold -> \wr_bin
+Changing input A of cell $ternary$fifo/fifo_scan_inser/fifo_no_scan.v:79$29_gold ($mux): \rd_bin_gold -> \rd_bin
+Changing input A of cell $xor$fifo/fifo_scan_inser/fifo_no_scan.v:41$45_gold ($xor): { 1'0 \wr_bin_next_gold [4:1] } -> { 1'0 \wr_bin_next [4:1] }
+Changing input B of cell $xor$fifo/fifo_scan_inser/fifo_no_scan.v:41$45_gold ($xor): \wr_bin_next_gold -> \wr_bin_next
+Changing input A of cell $xor$fifo/fifo_scan_inser/fifo_no_scan.v:41$51_gold ($xor): { 1'0 \rd_bin_next_gold [4:1] } -> { 1'0 \rd_bin_next [4:1] }
+Changing input B of cell $xor$fifo/fifo_scan_inser/fifo_no_scan.v:41$51_gold ($xor): \rd_bin_next_gold -> \rd_bin_next
+Changing input A of cell $add$fifo/fifo_scan_inser/fifo_no_scan.v:46$8_gold ($add): \wr_bin_gold -> \wr_bin
+Setting undriven nets to undef: \GEN_WR_GRAY_SYNC2_SCAN[4].u_wr_gray_sync2_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SYNC2_SCAN[3].u_wr_gray_sync2_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SYNC2_SCAN[2].u_wr_gray_sync2_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SYNC2_SCAN[1].u_wr_gray_sync2_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SYNC2_SCAN[0].u_wr_gray_sync2_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SYNC1_SCAN[4].u_wr_gray_sync1_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SYNC1_SCAN[3].u_wr_gray_sync1_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SYNC1_SCAN[2].u_wr_gray_sync1_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SYNC1_SCAN[1].u_wr_gray_sync1_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SYNC1_SCAN[0].u_wr_gray_sync1_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SCAN[4].u_wr_gray_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SCAN[3].u_wr_gray_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SCAN[2].u_wr_gray_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SCAN[1].u_wr_gray_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_GRAY_SCAN[0].u_wr_gray_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_BIN_SCAN[4].u_wr_bin_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_BIN_SCAN[3].u_wr_bin_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_BIN_SCAN[2].u_wr_bin_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_BIN_SCAN[1].u_wr_bin_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_WR_BIN_SCAN[0].u_wr_bin_ff.si_gate
+Setting undriven nets to undef: \GEN_WR_BIN_SCAN[0].u_wr_bin_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SYNC2_SCAN[4].u_rd_gray_sync2_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SYNC2_SCAN[3].u_rd_gray_sync2_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SYNC2_SCAN[2].u_rd_gray_sync2_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SYNC2_SCAN[1].u_rd_gray_sync2_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SYNC2_SCAN[0].u_rd_gray_sync2_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SYNC1_SCAN[4].u_rd_gray_sync1_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SYNC1_SCAN[3].u_rd_gray_sync1_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SYNC1_SCAN[2].u_rd_gray_sync1_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SYNC1_SCAN[1].u_rd_gray_sync1_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SYNC1_SCAN[0].u_rd_gray_sync1_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SCAN[4].u_rd_gray_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SCAN[3].u_rd_gray_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SCAN[2].u_rd_gray_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SCAN[1].u_rd_gray_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_GRAY_SCAN[0].u_rd_gray_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[9].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[8].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[7].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[6].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[5].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[4].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[3].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[2].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[1].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[15].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[14].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[13].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[12].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[11].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[10].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_DATA_SCAN[0].u_rd_data_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_BIN_SCAN[4].u_rd_bin_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_BIN_SCAN[3].u_rd_bin_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_BIN_SCAN[2].u_rd_bin_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_BIN_SCAN[1].u_rd_bin_ff.scan_en_gate
+Setting undriven nets to undef: \GEN_RD_BIN_SCAN[0].u_rd_bin_ff.si_gate
+Setting undriven nets to undef: \GEN_RD_BIN_SCAN[0].u_rd_bin_ff.scan_en_gate
+
+12. Executing HIERARCHY pass (managing design hierarchy).
+
+12.1. Analyzing design hierarchy..
+Top module:  \equiv
+
+12.2. Analyzing design hierarchy..
+Top module:  \equiv
+Removing unused module `\asy_fifo_scan'.
+Removing unused module `\fifo_no_scan'.
+Removing unused module `\scan_ff'.
+Removed 3 unused modules.
+
+13. Executing EQUIV_INDUCT pass.
+Found 334 unproven $equiv cells in module equiv:
+  Proving existence of base case for step 1. (48783 clauses over 19355 variables)
+  Proving induction step 1. (111665 clauses over 42939 variables)
+  Proof for induction step holds. Entire workset of 334 cells proven!
+Proved 334 previously unproven $equiv cells.
+
+14. Executing EQUIV_STATUS pass.
+Found 334 $equiv cells in equiv:
+  Of those cells 334 are proven and 0 are unproven.
+  Equivalence successfully proven!
