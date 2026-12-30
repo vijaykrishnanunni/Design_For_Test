@@ -8,7 +8,7 @@
 // NOT suitable for single-cycle pulses crossing into a slower clock
 // domain unless the pulse is guaranteed to be wide enough to be
 // sampled - use cdc_pulse_sync for that case.
-
+ 
 module cdc_2ff_sync #(
     parameter WIDTH = 1
 )(
