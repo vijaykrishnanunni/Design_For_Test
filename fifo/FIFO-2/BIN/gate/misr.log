@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_misr -o build/misr_gate.vvp -DNETLIST reports/netlist/misr.vg tb/tb_units.sv
+$ vvp build/misr_gate.vvp
+PASS misr 1024 updates including clear priority and hold
+tb/tb_units.sv:156: $finish called at 2050000 (1ps)

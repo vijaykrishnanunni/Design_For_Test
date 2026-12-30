@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_cdc_2ff_sync -o build/cdc_2ff_sync_gate.vvp -DNETLIST reports/netlist/cdc_2ff_sync.vg tb/tb_units.sv
+$ vvp build/cdc_2ff_sync_gate.vvp
+PASS cdc_2ff_sync two destination edges and reset
+tb/tb_units.sv:62: $finish called at 197000 (1ps)

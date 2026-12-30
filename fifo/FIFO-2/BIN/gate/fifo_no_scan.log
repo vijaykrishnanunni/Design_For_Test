@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_fifo -o build/fifo_no_scan_gate.vvp -DDUT=fifo_no_scan -DNETLIST reports/netlist/fifo_no_scan.vg tb/tb_fifo.sv
+$ vvp build/fifo_no_scan_gate.vvp
+PASS FIFO depth 16 width 16 transfers 1600 full rejects 262 empty rejects 294
+tb/tb_fifo.sv:164: $finish called at 37782000 (1ps)

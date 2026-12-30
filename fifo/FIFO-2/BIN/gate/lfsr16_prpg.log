@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_lfsr16_prpg -o build/lfsr16_prpg_gate.vvp -DNETLIST reports/netlist/lfsr16_prpg.vg tb/tb_units.sv
+$ vvp build/lfsr16_prpg_gate.vvp
+PASS lfsr16_prpg zero seed, hold, load priority, full 65535-state period
+tb/tb_units.sv:132: $finish called at 196616000 (1ps)

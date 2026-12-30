@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_jtag_dr -o build/jtag_dr_gate.vvp -DNETLIST reports/netlist/jtag_dr.vg tb/tb_jtag.sv
+$ vvp build/jtag_dr_gate.vvp
+PASS jtag_dr IDCODE, command, status, both scan paths and BYPASS
+tb/tb_jtag.sv:129: $finish called at 638000 (1ps)

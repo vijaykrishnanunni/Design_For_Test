@@ -1,0 +1,4 @@
+$ iverilog -g2012 -Itb -s tb_cdc_pulse_sync -o build/cdc_pulse_sync_gate.vvp -DNETLIST reports/netlist/cdc_pulse_sync.vg tb/tb_units.sv
+$ vvp build/cdc_pulse_sync_gate.vvp
+PASS cdc_pulse_sync 9 events both frequency ratios and independent resets
+tb/tb_units.sv:100: $finish called at 937000 (1ps)

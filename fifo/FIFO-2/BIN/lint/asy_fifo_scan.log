@@ -1,0 +1,4 @@
+$ verilator --lint-only -Wall --top-module asy_fifo_scan -f rtl.f
+- V e r i l a t i o n   R e p o r t: Verilator 5.054 2026-11-01 rev vUNKNOWN-built20261210-bbb60a4 (mod)
+- Verilator: Built from 0.814 MB sources in 21 modules, into 0.076 MB in 3 C++ files needing 0.000 MB
+- Verilator: Walltime 0.124 s (elab=0.029, cvt=0.035, bld=0.000); cpu 0.059 s on 1 threads; allocated 16.387 MB
